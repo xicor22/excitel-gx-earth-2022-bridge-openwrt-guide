@@ -1,6 +1,6 @@
 # Excitel GX Earth 2022 Bridge Mode + OpenWrt (JioRouter / IPQ95xx) Setup Guide
 
-This guide documents how to put an **Excitel GX Earth 2022 / Titanium E20 ONT** (`192.168.0.1`) into Bridge Mode and configure an **OpenWrt router** (`192.168.1.1`) to dial PPPoE cleanly—including the exact fixes for MAC conflicts, `qcom_ppe` link flaps, DNS, flow offloading, and IPv6 readiness.
+This guide documents how to put an **Excitel GX Earth 2022 / Titanium E20 ONT** (`192.168.0.1`) into Bridge Mode and configure an **OpenWrt router** (`192.168.1.1`) to dial PPPoE cleanly—including the exact fixes for IPv6 readiness.
   >I've configured my excitel router subnet to 192.168.0.1/24 and the openwrt one to 192.168.1.1/24. Just do the setup according to your own subnets.
 ---
 
@@ -98,21 +98,7 @@ uci add_list firewall.@zone[1].network='wan6'
 uci commit firewall
 ```
 
-### D. Software Flow Offloading (Recommended when SQM is OFF)
-```sh
-uci set firewall.@defaults[0].flow_offloading='1'
-uci commit firewall
-```
-*(Note: Do not use `flow_offloading='1'` together with SQM—disable flow offloading if you re-enable SQM.)*
-
-### E. Lock `wan` Auto-Negotiation to `1000baseT/Full` (`qcom_ppe` Fix)
-If your Qualcomm `qcom_ppe` router experiences random 2–4 second `wan: Link is Down` drops, restrict auto-negotiation to `1000baseT/Full` only:
-```sh
-ethtool -s wan advertise 0x020
-grep -q 'advertise 0x020' /etc/rc.local || sed -i '/^exit 0/i ethtool -s wan advertise 0x020' /etc/rc.local
-```
-
-### F. Reload Services
+### D. Reload Services
 ```sh
 /etc/init.d/network reload
 /etc/init.d/firewall reload
