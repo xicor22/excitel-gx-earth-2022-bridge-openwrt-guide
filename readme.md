@@ -3,6 +3,10 @@
 This guide documents how to put an **Excitel GX Earth 2022 / Titanium E20 ONT** (`192.168.0.1`) into Bridge Mode and configure an **OpenWrt router** (`192.168.1.1`) to dial PPPoE cleanly—including the exact fixes for IPv6 readiness.
   >I've configured my excitel router subnet to 192.168.0.1/24 and the openwrt one to 192.168.1.1/24. Just do the setup according to your own subnets.
 ---
+## Excitel ONT updated login credentials
+Username: excitel
+
+Password: Kl!4fz0Nbsu$
 
 ## Prerequisites
 Before starting, note down:
